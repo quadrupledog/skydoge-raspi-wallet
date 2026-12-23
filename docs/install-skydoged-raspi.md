@@ -1,6 +1,6 @@
 # Install skydoged on Raspberry Pi
 
-If you only want the short path, use the Start here block in the main README. This page explains the same install in more detail.
+The one-click command in the README installs Node.js, the build tools, `skydoged`, and the wallet page. This page explains that same install.
 
 The official Skydoge download button is for a normal PC, not a Raspberry Pi. The Pi has to build the program from the official source. The version used here is `v0.45.3b`.
 

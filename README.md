@@ -23,19 +23,10 @@ If the copy command fails, the backup was not made. Change `YOUR-USB` to the rea
 You need a Raspberry Pi with Raspberry Pi OS, an internet connection, and a few hours of free time. The first build is slow. Leave the Terminal open until it says it is installed.
 
 1. Open Terminal.
-2. Copy this whole block and press Enter:
+2. Copy this one command and press Enter. It installs Node.js, the build tools, Skydoge, and the wallet page. It asks for your Pi password and can take several hours. Leave the Terminal open.
 
 ```sh
-sudo apt update
-sudo apt install -y git nodejs npm build-essential libtool autotools-dev automake pkg-config \
-  libssl-dev libevent-dev bsdmainutils python3 libboost-system-dev \
-  libboost-filesystem-dev libboost-chrono-dev libboost-program-options-dev \
-  libboost-thread-dev libboost-test-dev libminiupnpc-dev libdb-dev libdb++-dev
-git clone https://github.com/quadrupledog/skydoge-raspi-wallet.git
-cd skydoge-raspi-wallet
-tools/build-skydoged-raspi.sh
-export PATH="$HOME/.local/bin:$PATH"
-sh install.sh
+curl -fsSL https://raw.githubusercontent.com/quadrupledog/skydoge-raspi-wallet/main/install.sh | sh
 ```
 
 3. When it finishes, open the browser on the Pi and go to:
@@ -91,15 +82,13 @@ These screenshots show the layout of every tab. The numbers, addresses, and peer
 
 ## One-click install
 
-On a Raspberry Pi that already has `skydoged` and Node.js:
+The same command is in Start here. It installs Node.js, the compiler packages, `skydoged` if it is missing, and the wallet page:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/quadrupledog/skydoge-raspi-wallet/main/install.sh | sh
 ```
 
-The installer puts the web page on this machine, starts it at `http://127.0.0.1:3456/`, and adds a Skydoge Wallet menu item. It does not replace an existing `wallet.dat` and it never prints private keys. If no wallet file exists, `skydoged` creates a new empty one the first time it starts.
-
-Official Skydoge downloads are not built for Raspberry Pi. Build `skydoged` for the Pi first, then run the installer. The ARM steps are in [docs/install-skydoged-raspi.md](docs/install-skydoged-raspi.md).
+It does not replace an existing `wallet.dat` and it never prints private keys. If no wallet file exists, `skydoged` creates a new empty one the first time it starts. The detailed build notes are in [docs/install-skydoged-raspi.md](docs/install-skydoged-raspi.md).
 
 Mullvad VPN is separate from the wallet. On this setup it hides the node's outbound peers, while the wallet page stays on localhost. No Mullvad account is included. See [docs/mullvad.md](docs/mullvad.md).
 

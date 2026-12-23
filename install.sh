@@ -1,14 +1,27 @@
 #!/bin/sh
-# One-click installer for the Skydoge Raspberry Pi web wallet.
-# It installs the local web page and starts it. It does not download a wallet,
-# print keys, or replace an existing wallet.dat.
+# One-click installer for Skydoge on Raspberry Pi.
+# Installs Node.js, build tools, skydoged when it is missing, and the local wallet page.
+# It does not download a wallet, print keys, or replace an existing wallet.dat.
 set -eu
 
 REPO_URL=https://github.com/quadrupledog/skydoge-raspi-wallet.git
 PORT=${PORT:-3456}
+export PATH="$HOME/.local/bin:$PATH"
+
+if [ "$(id -u)" -eq 0 ]; then
+  echo "Run this as your normal user, not as root. It will ask for your password when needed." >&2
+  exit 1
+fi
+
+echo "Installing Node.js, git, and the Skydoge build packages. This asks for your Pi password."
+sudo apt-get update
+sudo apt-get install -y git nodejs npm build-essential libtool autotools-dev automake pkg-config \
+  libssl-dev libevent-dev bsdmainutils python3 libboost-system-dev \
+  libboost-filesystem-dev libboost-chrono-dev libboost-program-options-dev \
+  libboost-thread-dev libboost-test-dev libminiupnpc-dev libdb-dev libdb++-dev
 
 if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
-  echo "Node.js and npm are required. On Raspberry Pi OS: sudo apt install nodejs npm" >&2
+  echo "Node.js or npm is still missing after install." >&2
   exit 1
 fi
 
@@ -19,6 +32,11 @@ else
   if [ ! -f "$DEST/server.js" ]; then
     git clone --depth 1 "$REPO_URL" "$DEST"
   fi
+fi
+
+if ! command -v skydoged >/dev/null 2>&1; then
+  echo "skydoged is not installed. Building it now. This can take several hours."
+  sh "$DEST/tools/build-skydoged-raspi.sh"
 fi
 
 cd "$DEST"
@@ -79,6 +97,7 @@ After=network-online.target
 
 [Service]
 Type=simple
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=/bin/sh $DEST/tools/skydoge-watcher.sh
 Restart=always
 RestartSec=10
