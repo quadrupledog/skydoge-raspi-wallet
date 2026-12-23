@@ -4,6 +4,20 @@ This is a local wallet page for Skydoge on a Raspberry Pi. It is unofficial. It 
 
 The page can send coins. Use it only on a Pi you control. Do not put your password or private key into a website, a chat, or this GitHub repository.
 
+## Will this give me my own safe wallet?
+
+It gives you your own new wallet on the Pi. GitHub does not send you a wallet, and it never sees your keys.
+
+It is not the safest kind of wallet. The page can send coins, and the wallet file sits on a computer that is online. That is fine for learning and for small amounts. For a large amount, keep the backup offline and do not leave the wallet open.
+
+Before you trust it with coins, check these three things:
+
+1. The Terminal finished without a red error.
+2. `http://127.0.0.1:3456/` opens on the Pi and shows a balance of 0.
+3. You copied `~/.skydoge/wallet.dat` to a USB stick, unplugged the stick, and put it somewhere safe.
+
+If the copy command fails, the backup was not made. Change `YOUR-USB` to the real name of the stick, or the coins can be lost with the Pi.
+
 ## Start here
 
 You need a Raspberry Pi with Raspberry Pi OS, an internet connection, and a few hours of free time. The first build is slow. Leave the Terminal open until it says it is installed.
