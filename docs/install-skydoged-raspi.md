@@ -1,6 +1,8 @@
 # Install skydoged on Raspberry Pi
 
-Official Skydoge downloads are built for x86_64. A Raspberry Pi needs an ARM build. These steps build tag `v0.45.3b` (`48a3e584`) from the official source and install only the node and CLI.
+If you only want the short path, use the Start here block in the main README. This page explains the same install in more detail.
+
+The official Skydoge download button is for a normal PC, not a Raspberry Pi. The Pi has to build the program from the official source. The version used here is `v0.45.3b`.
 
 This does not create or replace `~/.skydoge/wallet.dat`. Stop `skydoged` before building on a 4 GB Pi, and use one compiler job so the machine does not run out of memory.
 

@@ -1,6 +1,8 @@
 # Mullvad and this Raspberry Pi wallet
 
-Mullvad is optional. The wallet page does not log into it, and this repository does not contain an account number, a device name, or any WireGuard key.
+You can skip this page. The wallet works without Mullvad.
+
+Mullvad is a paid VPN app. It is separate from Skydoge. This repository does not contain an account number, a device name, or a VPN key. You log into Mullvad yourself, on the Pi, after you install Mullvad from Mullvad's own website.
 
 On this setup, Mullvad VPN is installed as a normal system service. It starts with the Pi and connects automatically. Skydoge then uses that tunnel for its outbound peer connections. The wallet screen stays on the Pi.
 

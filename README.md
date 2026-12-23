@@ -1,10 +1,55 @@
 # Skydoge Raspberry Pi wallet
 
-Unofficial local web interface for a Skydoge Core node on Raspberry Pi, plus a tool that converts a `wallet.dat` from Berkeley DB 5.3 to the Berkeley DB 4.8 format expected by official Skydoge-Qt on macOS.
+This is a local wallet page for Skydoge on a Raspberry Pi. It is unofficial. It is not a wallet by itself. It shows the wallet that the Skydoge program on the same Pi is holding.
 
-This is not a standalone wallet. It talks to `skydoged` on the same machine. It is not affiliated with the Skydoge developers.
+The page can send coins. Use it only on a Pi you control. Do not put your password or private key into a website, a chat, or this GitHub repository.
 
-This interface can spend coins. It is a hot-wallet screen. Use it only on a machine you control, and only over localhost.
+## Start here
+
+You need a Raspberry Pi with Raspberry Pi OS, an internet connection, and a few hours of free time. The first build is slow. Leave the Terminal open until it says it is installed.
+
+1. Open Terminal.
+2. Copy this whole block and press Enter:
+
+```sh
+sudo apt update
+sudo apt install -y git nodejs npm build-essential libtool autotools-dev automake pkg-config \
+  libssl-dev libevent-dev bsdmainutils python3 libboost-system-dev \
+  libboost-filesystem-dev libboost-chrono-dev libboost-program-options-dev \
+  libboost-thread-dev libboost-test-dev libminiupnpc-dev libdb-dev libdb++-dev
+git clone https://github.com/quadrupledog/skydoge-raspi-wallet.git
+cd skydoge-raspi-wallet
+tools/build-skydoged-raspi.sh
+export PATH="$HOME/.local/bin:$PATH"
+sh install.sh
+```
+
+3. When it finishes, open the browser on the Pi and go to:
+
+```text
+http://127.0.0.1:3456/
+```
+
+4. Copy the wallet file to a USB stick and keep that stick somewhere safe:
+
+```sh
+cp ~/.skydoge/wallet.dat /media/$USER/YOUR-USB/skydoge-wallet-backup.dat
+```
+
+Replace `YOUR-USB` with the name of your stick. If that file is lost, the coins in this new wallet are lost. The page does not show your private key, and you should not ask a website to do that either.
+
+The first start creates a new empty wallet. It does not contain coins from an old wallet. An old wallet has to be copied onto the Pi separately, and only while Skydoge is stopped.
+
+Mullvad VPN is optional. Skip it until the wallet page opens. A plain explanation is in [docs/mullvad.md](docs/mullvad.md).
+
+Words you will see:
+
+| Word | Meaning |
+| --- | --- |
+| Terminal | The black text window where you paste the commands. |
+| `skydoged` | The Skydoge program that talks to the network and stores the wallet. |
+| `wallet.dat` | The file that holds the wallet. Back this up. |
+| `127.0.0.1` | This Pi only. The page is not open to the internet. |
 
 ## Design preview
 
