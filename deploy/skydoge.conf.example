@@ -1,9 +1,15 @@
-# Example only. Do not commit a file that contains a real password.
-# Prefer cookie auth: leave rpcuser and rpcpassword unset and set server=1.
-# skydoged then creates ~/.skydoge/.cookie, which this web UI can read.
+# Settings used for the Raspberry Pi wallet.
+# Cookie auth only: do not add rpcuser or rpcpassword.
+# Ports are the Skydoge defaults: P2P 12345, RPC 9325.
 
 server=1
-rpcallowip=127.0.0.1
 rpcbind=127.0.0.1
-listen=1
+rpcallowip=127.0.0.1
+rpcport=9325
+rpcworkqueue=32
+rpcthreads=4
+rest=1
+listen=0
 dbcache=256
+addnode=treenode.net:12345
+addnode=skydoge.org:12345

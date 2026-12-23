@@ -28,9 +28,22 @@ mkdir -p "$HOME/.skydoge"
 CONF="$HOME/.skydoge/skydoge.conf"
 touch "$CONF"
 chmod 600 "$CONF"
-grep -q '^server=' "$CONF" || echo 'server=1' >> "$CONF"
-grep -q '^rpcbind=' "$CONF" || echo 'rpcbind=127.0.0.1' >> "$CONF"
-grep -q '^rpcallowip=' "$CONF" || echo 'rpcallowip=127.0.0.1' >> "$CONF"
+set_conf() {
+  if ! grep -q "^$1=" "$CONF"; then
+    echo "$1=$2" >> "$CONF"
+  fi
+}
+set_conf server 1
+set_conf rpcbind 127.0.0.1
+set_conf rpcallowip 127.0.0.1
+set_conf rpcport 9325
+set_conf rpcworkqueue 32
+set_conf rpcthreads 4
+set_conf rest 1
+set_conf listen 0
+set_conf dbcache 256
+grep -qx 'addnode=treenode.net:12345' "$CONF" || echo 'addnode=treenode.net:12345' >> "$CONF"
+grep -qx 'addnode=skydoge.org:12345' "$CONF" || echo 'addnode=skydoge.org:12345' >> "$CONF"
 
 if command -v skydoged >/dev/null 2>&1; then
   if ! pgrep -x skydoged >/dev/null 2>&1; then
@@ -58,9 +71,29 @@ PrivateTmp=true
 WantedBy=default.target
 EOF
 
+if [ -f "$DEST/tools/skydoge-watcher.sh" ]; then
+  cat > "$HOME/.config/systemd/user/skydoge-watcher.service" << EOF
+[Unit]
+Description=Skydoge node watcher
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/bin/sh $DEST/tools/skydoge-watcher.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+EOF
+fi
+
 if command -v systemctl >/dev/null 2>&1; then
   systemctl --user daemon-reload
   systemctl --user enable --now skydoge-web.service
+  if [ -f "$HOME/.config/systemd/user/skydoge-watcher.service" ]; then
+    systemctl --user enable --now skydoge-watcher.service
+  fi
 else
   nohup node "$DEST/server.js" >/tmp/skydoge-web.log 2>&1 &
 fi

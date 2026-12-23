@@ -38,7 +38,7 @@ else:
 PY
 
 ./autogen.sh
-./configure --disable-tests --disable-bench --with-incompatible-bdb --with-gui=no
+./configure --disable-tests --disable-bench --with-incompatible-bdb --with-gui=no --with-miniupnpc
 make -j"$JOBS"
 mkdir -p "$PREFIX/bin"
 install -m 755 src/skydoged src/skydoge-cli "$PREFIX/bin/"

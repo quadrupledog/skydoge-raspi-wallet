@@ -25,7 +25,7 @@ tools/build-skydoged-raspi.sh
 The script clones `https://github.com/skydogenet/mainchain.git`, checks out `v0.45.3b`, applies the small miniupnpc fix required by current Raspberry Pi OS, then configures with:
 
 ```sh
-./configure --disable-tests --disable-bench --with-incompatible-bdb --with-gui=no
+./configure --disable-tests --disable-bench --with-incompatible-bdb --with-gui=no --with-miniupnpc
 make -j1
 ```
 
@@ -45,3 +45,25 @@ curl -fsSL https://raw.githubusercontent.com/quadrupledog/skydoge-raspi-wallet/m
 ```
 
 The first start creates a new empty wallet only when `~/.skydoge/wallet.dat` does not already exist. Back that file up. Neither script prints private keys.
+
+## Runtime settings
+
+A new install writes these settings when they are not already present. They match the Raspberry Pi wallet: the node does not accept incoming connections, keeps the database cache small enough for 4 GB of RAM, and uses cookie login on the default RPC port.
+
+| Setting | Value |
+| --- | --- |
+| server | 1 |
+| rpcbind | 127.0.0.1 |
+| rpcallowip | 127.0.0.1 |
+| rpcport | 9325 |
+| rpcworkqueue | 32 |
+| rpcthreads | 4 |
+| rest | 1 |
+| listen | 0 |
+| dbcache | 256 |
+| addnode | treenode.net:12345 |
+| addnode | skydoge.org:12345 |
+
+P2P port 12345 is the chain default and is not overridden. The web page listens on `127.0.0.1:3456` and talks to RPC port 9325. No RPC username or password is stored.
+
+The installer also starts a watcher. It checks the node every 30 seconds, adds the two seed nodes after 6 stalled checks, and restarts `skydoged` after 12 stalled checks.
