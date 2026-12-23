@@ -37,7 +37,7 @@ if command -v skydoged >/dev/null 2>&1; then
     skydoged -daemon
   fi
 else
-  echo "skydoged was not found. The web page is installed, but it needs a Skydoge node before it can show a balance." >&2
+  echo "skydoged was not found. Build it with tools/build-skydoged-raspi.sh. See docs/install-skydoged-raspi.md." >&2
 fi
 
 mkdir -p "$HOME/.config/systemd/user"

@@ -40,7 +40,7 @@ curl -fsSL https://raw.githubusercontent.com/quadrupledog/skydoge-raspi-wallet/m
 
 The installer puts the web page on this machine, starts it at `http://127.0.0.1:3456/`, and adds a Skydoge Wallet menu item. It does not replace an existing `wallet.dat` and it never prints private keys. If no wallet file exists, `skydoged` creates a new empty one the first time it starts.
 
-Official Skydoge downloads are not built for Raspberry Pi. Install or build `skydoged` for ARM first, then run the installer.
+Official Skydoge downloads are not built for Raspberry Pi. Build `skydoged` for the Pi first, then run the installer. The ARM steps are in [docs/install-skydoged-raspi.md](docs/install-skydoged-raspi.md).
 
 ## Run the web UI
 
