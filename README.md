@@ -6,6 +6,18 @@ This is not a standalone wallet. It talks to `skydoged` on the same machine. It 
 
 This interface can spend coins. It is a hot-wallet screen. Use it only on a machine you control, and only over localhost.
 
+## Design preview
+
+These screenshots show the layout of every tab. The numbers, addresses, and peer locations are examples, not a real wallet. Screenshot previews like this are common in a project README.
+
+| Dashboard | Wallet | Send |
+| --- | --- | --- |
+| ![Dashboard](docs/previews/dashboard.png) | ![Wallet](docs/previews/wallet.png) | ![Send](docs/previews/send.png) |
+| Receive | Transactions | Blockchain |
+| ![Receive](docs/previews/receive.png) | ![Transactions](docs/previews/transactions.png) | ![Blockchain](docs/previews/blockchain.png) |
+| Sidechains | News | Node Map |
+| ![Sidechains](docs/previews/sidechain.png) | ![News](docs/previews/news.png) | ![Node Map](docs/previews/nodemap.png) |
+
 ## What is included
 
 - A local web UI for balance, receive, send, transactions, chain status, sidechains, CoinNews, and a node map.
