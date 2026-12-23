@@ -30,6 +30,18 @@ These screenshots show the layout of every tab. The numbers, addresses, and peer
 - No Berkeley DB binaries. The 4.8 tools have their own license and must be built locally.
 - No open RPC console. The page can call only a fixed list of wallet and chain methods.
 
+## One-click install
+
+On a Raspberry Pi that already has `skydoged` and Node.js:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/quadrupledog/skydoge-raspi-wallet/main/install.sh | sh
+```
+
+The installer puts the web page on this machine, starts it at `http://127.0.0.1:3456/`, and adds a Skydoge Wallet menu item. It does not replace an existing `wallet.dat` and it never prints private keys. If no wallet file exists, `skydoged` creates a new empty one the first time it starts.
+
+Official Skydoge downloads are not built for Raspberry Pi. Install or build `skydoged` for ARM first, then run the installer.
+
 ## Run the web UI
 
 1. Build or install Skydoge Core for your Pi and start `skydoged`.
