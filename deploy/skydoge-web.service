@@ -1,0 +1,18 @@
+[Unit]
+Description=Skydoge local web wallet
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/skydoge-raspi-wallet
+ExecStart=/usr/bin/node /opt/skydoge-raspi-wallet/server.js
+Restart=on-failure
+# Cookie auth is preferred. If you set these, use a long random password
+# and never commit the unit file after filling it in.
+# Environment=RPC_USER=skydoge
+# Environment=RPC_PASS=replace-me
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

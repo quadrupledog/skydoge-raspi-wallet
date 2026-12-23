@@ -1,0 +1,10 @@
+node_modules/
+coinnews_cache.json
+*.log
+wallet.dat
+*.dat
+.env
+.cookie
+*.dump
+dist/
+build/

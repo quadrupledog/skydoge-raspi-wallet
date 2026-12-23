@@ -1,0 +1,9 @@
+# Example only. Do not commit a file that contains a real password.
+# Prefer cookie auth: leave rpcuser and rpcpassword unset and set server=1.
+# skydoged then creates ~/.skydoge/.cookie, which this web UI can read.
+
+server=1
+rpcallowip=127.0.0.1
+rpcbind=127.0.0.1
+listen=1
+dbcache=256
