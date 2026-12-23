@@ -42,6 +42,8 @@ The installer puts the web page on this machine, starts it at `http://127.0.0.1:
 
 Official Skydoge downloads are not built for Raspberry Pi. Build `skydoged` for the Pi first, then run the installer. The ARM steps are in [docs/install-skydoged-raspi.md](docs/install-skydoged-raspi.md).
 
+Mullvad VPN is separate from the wallet. On this setup it hides the node's outbound peers, while the wallet page stays on localhost. No Mullvad account is included. See [docs/mullvad.md](docs/mullvad.md).
+
 ## Run the web UI
 
 1. Build or install Skydoge Core for your Pi and start `skydoged`.
